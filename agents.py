@@ -70,7 +70,7 @@ def _parse_json_block(text: str) -> Any:
     return json.loads(clean)
 
 
-#  Agent 1 · Researcher 
+#  Agent 1 · Researcher - the retriver checker
 RESEARCHER_SYSTEM = """You are a precise information extractor.
 Given a text chunk and its metadata, extract every distinct factual claim.
 Return ONLY a JSON array (no prose, no markdown fences) where each element is:

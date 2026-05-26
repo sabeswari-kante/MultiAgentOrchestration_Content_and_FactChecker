@@ -29,7 +29,7 @@ logger = logging.getLogger("orchestrator")
 QDRANT_URL     = os.getenv("QDRANT_URL", "").rstrip("/")
 QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 COLLECTIONS     = ["paulgraham_docs", "langcahin_docs"]   
-TOP_K           = 15                               # chunks per collection per query
+TOP_K           = 12                               # chunks per collection per query
 REPORTS_DIR     = Path("reports")
 REPORTS_DIR.mkdir(exist_ok=True)
 
@@ -169,8 +169,8 @@ async def run_pipeline(query: str) -> str:
     chunks = [
     c for c in chunks
     if not re.search(r'!\[Image \d+', c['page_content'])
-    and c['page_content'].count('http') < 5   # skip link-heavy noise chunks
-]
+    and c['page_content'].count('http') < 5 ]  # skip link-heavy noise chunks
+
     if not chunks:
         logger.error("No chunks retrieved — is data loaded? Run download_data.py first.")
         return ""
